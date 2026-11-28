@@ -1,0 +1,317 @@
+/* =========================================================
+   ESTILOS - Fuerza Norte Gym
+   Paleta: cobalto, gis (blanco del magnesio), carbón y rojo señal.
+   ========================================================= */
+
+/* ----- 1. Variables ----- */
+:root {
+  --cobalto: #2338c4;
+  --cobalto-oscuro: #1a2a96;
+  --gis: #f4f5f1;
+  --blanco: #ffffff;
+  --carbon: #1e2124;
+  --carbon-suave: #4a5058;
+  --linea: #dcdfe3;
+  --rojo: #e0412f;
+
+  --titulos: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --texto: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --ancho: 1180px;
+}
+
+/* ----- 2. Base ----- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--carbon);
+  background: var(--gis);
+  -webkit-font-smoothing: antialiased;
+}
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+
+h1, h2, h3 {
+  font-family: var(--titulos);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+}
+h2 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
+h3 { font-size: 2rem; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+
+/* ----- 3. Botones ----- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 22px;
+  font: inherit; font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  transition: background-color .15s, color .15s;
+}
+.boton-gis { background: var(--gis); color: var(--carbon); }
+.boton-gis:hover { background: var(--blanco); }
+.boton-borde { border-color: var(--carbon); color: var(--carbon); }
+.boton-borde:hover { background: var(--carbon); color: var(--blanco); }
+.boton-grande { padding: 17px 28px; font-size: 1.1rem; }
+
+/* ----- 4. Menú ----- */
+.encabezado {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--carbon);
+  color: var(--blanco);
+}
+.encabezado-fila { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+.logo {
+  font-family: var(--titulos); font-weight: 900; font-size: 1.9rem;
+  color: var(--blanco); text-decoration: none; letter-spacing: 0.01em;
+}
+.logo span { color: #8fa0ff; }
+.navegacion { display: flex; align-items: center; gap: 30px; }
+.navegacion a:not(.boton) { color: #c9ccd1; text-decoration: none; font-weight: 500; font-size: 0.96rem; }
+.navegacion a:not(.boton):hover { color: var(--blanco); }
+.boton-menu { display: none; width: 44px; height: 44px; background: none; border: none; cursor: pointer; }
+.boton-menu span { display: block; width: 24px; height: 2px; margin: 6px auto; background: var(--blanco); transition: transform .25s; }
+
+/* ----- 5. Portada ----- */
+.portada {
+  position: relative;
+  color: var(--blanco);
+  background-color: var(--cobalto);
+  /* Foto opcional: si existe img/gym.jpg, se mezcla con el azul */
+  background-image: url("img/gym.jpg");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: multiply;
+  padding: 96px 0 72px;
+  overflow: hidden;
+}
+.portada-contenido { position: relative; }
+.portada h1 {
+  font-size: clamp(3.6rem, 10.5vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.86;
+  text-transform: uppercase;
+  max-width: 11ch;
+  margin-bottom: 32px;
+}
+.portada-texto { font-size: 1.22rem; max-width: 44ch; color: #dfe3ff; margin-bottom: 36px; }
+.portada-acciones { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-bottom: 64px; }
+.enlace-claro { color: var(--blanco); font-weight: 600; text-underline-offset: 6px; }
+
+/* Recuadro "Ahora en el gym" */
+.ahora {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 18px;
+  align-items: center;
+  padding: 18px 24px 18px 20px;
+  background: rgba(10, 18, 70, 0.45);
+  border-left: 4px solid var(--gis);
+  max-width: 560px;
+}
+.ahora::before {
+  content: "";
+  grid-row: span 3;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #8b94b8;
+}
+.ahora.en-vivo { border-left-color: var(--rojo); }
+.ahora.en-vivo::before { background: var(--rojo); animation: pulso 1.6s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: .35; } }
+.ahora-etiqueta { font-size: 0.85rem; color: #b9c1f5; }
+.ahora-clase { font-family: var(--titulos); font-weight: 800; font-size: 1.9rem; line-height: 1.05; }
+.ahora-detalle { color: #dfe3ff; font-size: 0.95rem; }
+
+/* ----- 6. Secciones ----- */
+.seccion { padding: 104px 0; scroll-margin-top: 72px; }
+.seccion-carbon { background: var(--carbon); color: var(--blanco); }
+.seccion-cobalto { background: var(--cobalto); color: var(--blanco); padding: 88px 0; }
+.seccion-encabezado { max-width: 640px; margin-bottom: 48px; }
+.seccion-encabezado h2 { text-transform: uppercase; margin-bottom: 14px; }
+.seccion-encabezado p { font-size: 1.12rem; color: var(--carbon-suave); }
+.seccion-carbon .seccion-encabezado p { color: #b8bcc3; }
+
+/* ----- 7. Horario de clases ----- */
+.dias {
+  display: flex;
+  border-bottom: 2px solid var(--carbon);
+  margin-bottom: 8px;
+  overflow-x: auto;
+}
+.dias button {
+  flex: 1;
+  min-width: 70px;
+  padding: 14px 10px;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--titulos); font-weight: 800; font-size: 1.6rem;
+  color: #9aa0a8;
+  position: relative;
+}
+.dias button:hover { color: var(--carbon); }
+.dias button[aria-selected="true"] { color: var(--blanco); background: var(--carbon); }
+.dias button.es-hoy::after {
+  content: "hoy";
+  position: absolute; top: 6px; right: 8px;
+  font-family: var(--texto); font-size: 0.7rem; font-weight: 600;
+  color: var(--rojo);
+}
+.dias button[aria-selected="true"].es-hoy::after { color: #ff8b7d; }
+
+.clases-dia { list-style: none; }
+.clase {
+  display: grid;
+  grid-template-columns: 110px 1fr auto auto;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--linea);
+}
+.clase-hora { font-family: var(--titulos); font-weight: 800; font-size: 1.9rem; line-height: 1; white-space: nowrap; }
+.clase-hora small { font-size: 0.55em; margin-left: 2px; }
+.clase-nombre { font-weight: 600; font-size: 1.15rem; }
+.clase-coach { color: var(--carbon-suave); font-size: 0.95rem; }
+.clase-estado { font-size: 0.85rem; font-weight: 600; min-width: 120px; text-align: right; }
+
+.clase.terminada { opacity: 0.4; }
+.clase.en-curso { background: var(--blanco); box-shadow: inset 4px 0 0 var(--rojo); padding-left: 16px; }
+.clase.en-curso .clase-estado { color: var(--rojo); }
+.clase.siguiente { box-shadow: inset 4px 0 0 var(--cobalto); padding-left: 16px; }
+.clase.siguiente .clase-estado { color: var(--cobalto); }
+
+.sin-clases { padding: 40px 4px; color: var(--carbon-suave); }
+
+/* Barritas de intensidad */
+.intensidad { display: inline-flex; gap: 3px; vertical-align: middle; }
+.intensidad i { display: block; width: 6px; height: 16px; background: var(--linea); }
+.intensidad[data-nivel="1"] i:nth-child(-n+1),
+.intensidad[data-nivel="2"] i:nth-child(-n+2),
+.intensidad[data-nivel="3"] i:nth-child(-n+3) { background: var(--carbon); }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 22px; font-size: 0.9rem; color: var(--carbon-suave); }
+.leyenda .intensidad { margin-left: 8px; }
+.leyenda .intensidad:first-child { margin-left: 0; }
+
+/* ----- 8. Tipos de clase ----- */
+.tipos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tipo { padding: 36px 40px 36px 0; border-top: 1px solid #3b4047; }
+.tipo:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid #3b4047; }
+.tipo h3 { font-size: 2.6rem; text-transform: uppercase; margin-bottom: 12px; }
+.tipo p { color: #c3c7cd; max-width: 46ch; }
+.tipo .tipo-dato { margin-top: 18px; color: #8fa0ff; font-weight: 600; font-size: 0.95rem; }
+
+/* ----- 9. Planes ----- */
+.planes-encabezado { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.planes-encabezado > div { max-width: 560px; }
+
+.periodo { display: inline-flex; background: var(--blanco); border: 1px solid var(--linea); padding: 4px; border-radius: 6px; }
+.periodo button {
+  padding: 10px 16px;
+  background: none; border: none; border-radius: 4px; cursor: pointer;
+  font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--carbon-suave);
+}
+.periodo button[aria-checked="true"] { background: var(--carbon); color: var(--blanco); }
+
+.planes { display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: stretch; border: 2px solid var(--carbon); }
+.plan { display: flex; flex-direction: column; padding: 36px 32px; background: var(--blanco); }
+.plan + .plan { border-left: 2px solid var(--carbon); }
+.plan h3 { text-transform: uppercase; font-size: 2.3rem; margin-bottom: 18px; }
+.plan-destacado { background: var(--cobalto); color: var(--blanco); }
+.plan-nota { font-size: 0.85rem; font-weight: 600; color: #c9d0ff; margin-bottom: 6px; }
+.plan-precio { display: flex; align-items: baseline; gap: 8px; }
+.monto { font-family: var(--titulos); font-weight: 900; font-size: 3.8rem; line-height: 1; }
+.por { color: var(--carbon-suave); }
+.plan-destacado .por { color: #c9d0ff; }
+.plan-ahorro { min-height: 1.6em; font-size: 0.92rem; font-weight: 600; color: var(--rojo); margin: 6px 0 22px; }
+.plan-destacado .plan-ahorro { color: #ffd2cc; }
+.plan ul { list-style: none; margin-bottom: 30px; flex: 1; }
+.plan li { padding: 10px 0; border-top: 1px solid var(--linea); }
+.plan-destacado li { border-top-color: rgba(255,255,255,.2); }
+.plan .boton { width: 100%; }
+.plan-destacado .boton-gis:hover { background: var(--blanco); }
+
+/* ----- 10. Cita ----- */
+.cita p {
+  font-family: var(--titulos); font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1;
+  text-transform: uppercase;
+  max-width: 22ch;
+  margin-bottom: 22px;
+}
+.cita footer { color: #c9d0ff; }
+
+/* ----- 11. Ubicación ----- */
+.ubicacion-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.ubicacion-grid h2 { text-transform: uppercase; }
+.direccion { font-size: 1.15rem; margin: 18px 0 30px; color: var(--carbon-suave); }
+.horario-apertura { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+.horario-apertura th, .horario-apertura td { padding: 13px 0; border-bottom: 1px solid var(--linea); text-align: left; font-weight: 400; }
+.horario-apertura td { text-align: right; }
+.horario-apertura tr.hoy th, .horario-apertura tr.hoy td { font-weight: 600; }
+.horario-apertura tr.hoy th::after { content: "hoy"; margin-left: 8px; color: var(--rojo); font-size: 0.85rem; }
+.extras { list-style: none; color: var(--carbon-suave); }
+.extras li { padding: 4px 0 4px 18px; position: relative; }
+.extras li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 2px; background: var(--cobalto); }
+.mapa { aspect-ratio: 4 / 3.2; background: var(--linea); border: 2px solid var(--carbon); }
+.mapa iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
+
+/* ----- 12. Pie ----- */
+.pie { background: var(--carbon); color: #9aa0a8; font-size: 0.92rem; padding: 28px 0 96px; }
+.pie-fila { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+/* ----- 13. WhatsApp fijo ----- */
+.whatsapp-fijo {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #1fa855; color: var(--blanco);
+  box-shadow: 0 10px 24px -8px rgba(0,0,0,.4);
+}
+.whatsapp-fijo svg { width: 28px; height: 28px; fill: currentColor; }
+.whatsapp-fijo:hover { background: #178a45; }
+
+/* ----- 14. Tablet y celular ----- */
+@media (max-width: 960px) {
+  .planes { grid-template-columns: 1fr; }
+  .plan + .plan { border-left: none; border-top: 2px solid var(--carbon); }
+  .ubicacion-grid { grid-template-columns: 1fr; gap: 44px; }
+  .seccion { padding: 80px 0; }
+}
+
+@media (max-width: 760px) {
+  .boton-menu { display: block; }
+  .navegacion {
+    position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--carbon);
+    padding: 0 24px;
+    max-height: 0; overflow: hidden;
+    transition: max-height .3s ease, padding .3s ease;
+  }
+  .navegacion.abierta { max-height: 420px; padding: 8px 24px 24px; }
+  .navegacion a:not(.boton) { padding: 14px 0; border-bottom: 1px solid #3b4047; }
+  .navegacion .boton { margin-top: 16px; }
+  .boton-menu[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .boton-menu[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+  .portada { padding: 64px 0 56px; }
+  .tipos { grid-template-columns: 1fr; }
+  .tipo, .tipo:nth-child(even) { padding: 30px 0; border-left: none; }
+
+  .dias button { min-width: 0; padding: 12px 4px; font-size: 1.25rem; }
+  .dias button.es-hoy::after { top: 2px; right: 2px; font-size: 0.6rem; }
+  .clase { grid-template-columns: 84px 1fr; gap: 6px 14px; }
+  .clase-hora { grid-row: span 2; font-size: 1.6rem; }
+  .clase .intensidad { grid-column: 2; }
+  .clase-estado { grid-column: 2; text-align: left; min-width: 0; }
+  .clase-estado:empty { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

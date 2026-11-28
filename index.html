@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuerza Norte | Gimnasio en San Luis Río Colorado</title>
+  <meta name="description" content="Gimnasio con clases de funcional, spinning, box y área de pesas. Primera clase gratis.">
+
+  <!-- Tipografías: Big Shoulders Display (títulos) y Archivo (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+  <!-- ===== MENÚ ===== -->
+  <header class="encabezado" id="encabezado">
+    <div class="contenedor encabezado-fila">
+      <a href="#inicio" class="logo">Fuerza<span>Norte</span></a>
+
+      <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion">
+        <span></span><span></span>
+      </button>
+
+      <nav class="navegacion" id="navegacion">
+        <a href="#horario">Horario de clases</a>
+        <a href="#clases">Clases</a>
+        <a href="#planes">Planes</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://wa.me/526531124779?text=Hola,%20quiero%20mi%20clase%20de%20prueba%20gratis" class="boton boton-gis" target="_blank" rel="noopener">Clase de prueba gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== PORTADA ===== -->
+    <!-- Si agregas img/gym.jpg, se usa como fondo de la portada -->
+    <section class="portada" id="inicio">
+      <div class="contenedor portada-contenido">
+        <h1>Entrena con gente que se sabe tu nombre.</h1>
+        <p class="portada-texto">Gimnasio de barrio con clases todos los días, coaches que te corrigen la técnica y área de pesas abierta desde las 5 de la mañana.</p>
+
+        <div class="portada-acciones">
+          <a class="boton boton-gis boton-grande" href="https://wa.me/526531124779?text=Hola,%20quiero%20mi%20clase%20de%20prueba%20gratis" target="_blank" rel="noopener">Pedir mi clase de prueba</a>
+          <a class="enlace-claro" href="#horario">Ver horario de hoy</a>
+        </div>
+
+        <!-- script.js llena este recuadro con la clase actual o la siguiente -->
+        <div class="ahora" id="ahora" aria-live="polite">
+          <p class="ahora-etiqueta" id="ahora-etiqueta">Ahora en el gym</p>
+          <p class="ahora-clase" id="ahora-clase">Área de pesas abierta</p>
+          <p class="ahora-detalle" id="ahora-detalle">Lunes a viernes de 5:00 a 23:00</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HORARIO DE CLASES (elemento estrella) ===== -->
+    <section class="seccion" id="horario">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Horario de clases</h2>
+          <p>Todas las clases están incluidas en tu membresía. Llega 5 minutos antes.</p>
+        </div>
+
+        <!-- Pestañas de días: script.js selecciona el día de hoy -->
+        <div class="dias" role="tablist" aria-label="Día de la semana" id="dias">
+          <button role="tab" data-dia="1">Lun</button>
+          <button role="tab" data-dia="2">Mar</button>
+          <button role="tab" data-dia="3">Mié</button>
+          <button role="tab" data-dia="4">Jue</button>
+          <button role="tab" data-dia="5">Vie</button>
+          <button role="tab" data-dia="6">Sáb</button>
+        </div>
+
+        <!-- script.js escribe aquí las clases del día elegido -->
+        <ol class="clases-dia" id="clases-dia" role="tabpanel"></ol>
+
+        <p class="leyenda">
+          <span class="intensidad" data-nivel="1"><i></i><i></i><i></i></span> Intensidad baja
+          <span class="intensidad" data-nivel="2"><i></i><i></i><i></i></span> Media
+          <span class="intensidad" data-nivel="3"><i></i><i></i><i></i></span> Alta
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== CLASES ===== -->
+    <section class="seccion seccion-carbon" id="clases">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Qué puedes entrenar</h2>
+          <p>Cuatro tipos de clase y un área de pesas para entrenar a tu ritmo.</p>
+        </div>
+
+        <div class="tipos">
+          <article class="tipo">
+            <h3>Funcional</h3>
+            <p>Circuitos con tu propio peso, kettlebells y cuerdas. Mejora tu fuerza y condición para el día a día.</p>
+            <p class="tipo-dato">50 min, todos los niveles</p>
+          </article>
+          <article class="tipo">
+            <h3>Spinning</h3>
+            <p>Bicicleta fija con música y cambios de ritmo. Mucho cardio sin impacto en rodillas.</p>
+            <p class="tipo-dato">45 min, 20 bicicletas</p>
+          </article>
+          <article class="tipo">
+            <h3>Box</h3>
+            <p>Técnica de golpeo, costal y trabajo con manoplas. No necesitas experiencia previa.</p>
+            <p class="tipo-dato">60 min, guantes de préstamo</p>
+          </article>
+          <article class="tipo">
+            <h3>Pesas libres</h3>
+            <p>Racks, barras olímpicas, mancuernas hasta 50 kg y máquinas. Un coach de piso te ayuda con tu rutina.</p>
+            <p class="tipo-dato">Sin horario, todo el día</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLANES ===== -->
+    <section class="seccion" id="planes">
+      <div class="contenedor">
+        <div class="seccion-encabezado planes-encabezado">
+          <div>
+            <h2>Planes</h2>
+            <p>Sin inscripción y sin contratos forzosos. Tu primera clase es gratis.</p>
+          </div>
+
+          <!-- Selector de periodo: script.js cambia los precios -->
+          <div class="periodo" role="radiogroup" aria-label="Periodo de pago">
+            <button role="radio" aria-checked="true" data-periodo="mensual">Mensual</button>
+            <button role="radio" aria-checked="false" data-periodo="trimestral">Trimestral</button>
+            <button role="radio" aria-checked="false" data-periodo="anual">Anual</button>
+          </div>
+        </div>
+
+        <div class="planes">
+          <article class="plan">
+            <h3>Pesas</h3>
+            <p class="plan-precio"><span class="monto" data-plan="pesas">$450</span> <span class="por" data-por>al mes</span></p>
+            <p class="plan-ahorro" data-ahorro="pesas"></p>
+            <ul>
+              <li>Área de pesas y máquinas</li>
+              <li>Rutina inicial con coach</li>
+              <li>Regaderas y lockers</li>
+            </ul>
+            <a class="boton boton-borde" href="https://wa.me/526531124779?text=Hola,%20me%20interesa%20el%20plan%20Pesas" target="_blank" rel="noopener">Elegir Pesas</a>
+          </article>
+
+          <article class="plan plan-destacado">
+            <p class="plan-nota">El que más eligen</p>
+            <h3>Completo</h3>
+            <p class="plan-precio"><span class="monto" data-plan="completo">$650</span> <span class="por" data-por>al mes</span></p>
+            <p class="plan-ahorro" data-ahorro="completo"></p>
+            <ul>
+              <li>Todo lo del plan Pesas</li>
+              <li>Clases ilimitadas</li>
+              <li>Evaluación física cada 2 meses</li>
+            </ul>
+            <a class="boton boton-gis" href="https://wa.me/526531124779?text=Hola,%20me%20interesa%20el%20plan%20Completo" target="_blank" rel="noopener">Elegir Completo</a>
+          </article>
+
+          <article class="plan">
+            <h3>Estudiante</h3>
+            <p class="plan-precio"><span class="monto" data-plan="estudiante">$380</span> <span class="por" data-por>al mes</span></p>
+            <p class="plan-ahorro" data-ahorro="estudiante"></p>
+            <ul>
+              <li>Pesas y clases de lunes a viernes</li>
+              <li>Con credencial vigente</li>
+              <li>Regaderas y lockers</li>
+            </ul>
+            <a class="boton boton-borde" href="https://wa.me/526531124779?text=Hola,%20me%20interesa%20el%20plan%20Estudiante" target="_blank" rel="noopener">Elegir Estudiante</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OPINIÓN ===== -->
+    <section class="seccion seccion-cobalto">
+      <div class="contenedor">
+        <blockquote class="cita">
+          <p>Llegué sin poder hacer una lagartija. Seis meses después corrí mi primer 10K y sigo viniendo por la gente.</p>
+          <footer>Opinión de ejemplo para esta página de demostración</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===== UBICACIÓN ===== -->
+    <section class="seccion" id="ubicacion">
+      <div class="contenedor ubicacion-grid">
+        <div>
+          <h2>Ubicación y horario</h2>
+          <p class="direccion">Calle Ejemplo 456, Col. Industrial<br>San Luis Río Colorado, Sonora</p>
+
+          <table class="horario-apertura" id="horario-apertura">
+            <tbody>
+              <tr data-dias="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>5:00 a 23:00</td></tr>
+              <tr data-dias="6"><th scope="row">Sábado</th><td>7:00 a 15:00</td></tr>
+              <tr data-dias="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+
+          <ul class="extras">
+            <li>Estacionamiento propio</li>
+            <li>Regaderas con agua caliente</li>
+            <li>Aire acondicionado en todas las áreas</li>
+          </ul>
+        </div>
+
+        <div class="mapa">
+          <iframe title="Mapa de San Luis Río Colorado" loading="lazy"
+            src="https://www.google.com/maps?q=San+Luis+R%C3%ADo+Colorado,+Sonora&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIE ===== -->
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <p>Fuerza Norte Gym. Negocio ficticio.</p>
+      <p>Diseño y desarrollo: Marian Beltran</p>
+    </div>
+  </footer>
+
+  <!-- Botón fijo de WhatsApp -->
+  <a class="whatsapp-fijo" href="https://wa.me/526531124779?text=Hola,%20quiero%20informes%20del%20gimnasio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.6z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
