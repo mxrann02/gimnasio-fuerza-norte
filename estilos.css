@@ -3,6 +3,27 @@
    Paleta: cobalto, gis (blanco del magnesio), carbón y rojo señal.
    ========================================================= */
 
+/* ===== FUENTES =====
+   Guardadas en la carpeta fuentes/ (licencia SIL OFL, ver fuentes/LICENCIA-OFL.txt).
+   Las cargamos desde nuestro propio sitio y no desde Google, así el navegador
+   del visitante no manda sus datos a otra empresa. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fuentes/archivo.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("fuentes/big-shoulders-display.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ----- 1. Variables ----- */
 :root {
   --cobalto: #2338c4;
@@ -149,7 +170,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-
   padding: 14px 10px;
   background: none; border: none; cursor: pointer;
   font-family: var(--titulos); font-weight: 800; font-size: 1.6rem;
-  color: #9aa0a8;
+  color: #6e747c;
   position: relative;
 }
 .dias button:hover { color: var(--carbon); }
@@ -177,7 +198,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-
 .clase-coach { color: var(--carbon-suave); font-size: 0.95rem; }
 .clase-estado { font-size: 0.85rem; font-weight: 600; min-width: 120px; text-align: right; }
 
-.clase.terminada { opacity: 0.4; }
+.clase.terminada { opacity: 0.72; }
+.clase.terminada .clase-coach { color: var(--carbon); }
 .clase.en-curso { background: var(--blanco); box-shadow: inset 4px 0 0 var(--rojo); padding-left: 16px; }
 .clase.en-curso .clase-estado { color: var(--rojo); }
 .clase.siguiente { box-shadow: inset 4px 0 0 var(--cobalto); padding-left: 16px; }
@@ -256,8 +278,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-
 .extras { list-style: none; color: var(--carbon-suave); }
 .extras li { padding: 4px 0 4px 18px; position: relative; }
 .extras li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 2px; background: var(--cobalto); }
-.mapa { aspect-ratio: 4 / 3.2; background: var(--linea); border: 2px solid var(--carbon); }
-.mapa iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
+/* Mapa dibujado con SVG; al tocarlo abre Google Maps */
+.mapa { position: relative; display: block; aspect-ratio: 4 / 3.2; background: var(--gis); border: 2px solid var(--carbon); color: var(--carbon); text-decoration: none; }
+.mapa svg { width: 100%; height: 100%; display: block; }
+.mapa-calle { stroke: var(--linea); stroke-width: 9; fill: none; }
+.mapa-avenida { stroke: var(--carbon); stroke-width: 12; fill: none; }
+.mapa-parque { fill: var(--linea); }
+.mapa-pin { fill: var(--cobalto); }
+.mapa-boton { position: absolute; left: 0; bottom: 0; background: var(--carbon); color: var(--blanco); font-weight: 600; padding: 12px 18px; }
+.mapa:hover .mapa-boton, .mapa:focus-visible .mapa-boton { background: var(--cobalto); }
 
 /* ----- 12. Pie ----- */
 .pie { background: var(--carbon); color: #9aa0a8; font-size: 0.92rem; padding: 28px 0 96px; }
@@ -268,11 +297,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-
   position: fixed; right: 20px; bottom: 20px; z-index: 50;
   width: 58px; height: 58px; border-radius: 50%;
   display: grid; place-items: center;
-  background: #1fa855; color: var(--blanco);
+  background: #137a3e; color: var(--blanco);  /* verde WhatsApp oscurecido para buen contraste */
   box-shadow: 0 10px 24px -8px rgba(0,0,0,.4);
 }
 .whatsapp-fijo svg { width: 28px; height: 28px; fill: currentColor; }
-.whatsapp-fijo:hover { background: #178a45; }
+.whatsapp-fijo:hover { background: #0f6633; }
 
 /* ----- 14. Tablet y celular ----- */
 @media (max-width: 960px) {
@@ -315,3 +344,28 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* ===== ACCESIBILIDAD: enlace "Saltar al contenido" =====
+   Está escondido arriba y aparece solo al navegar con la tecla Tab. */
+.saltar { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--carbon); color: var(--gis); padding: 10px 16px; font-weight: 600; text-decoration: none; }
+.saltar:focus { top: 12px; outline: 3px solid var(--rojo); outline-offset: 2px; }
+
+/* ===== PIE: enlaces legales ===== */
+.pie-legal { display: flex; gap: 20px; flex-wrap: wrap; }
+.pie-legal a { color: var(--blanco); }
+.pie-nota { flex-basis: 100%; }
+
+/* Nota corta junto a los botones de WhatsApp */
+.nota-privacidad { font-size: 0.86rem; margin-top: 12px; }
+.nota-privacidad a { color: inherit; }
+
+/* ===== PÁGINAS LEGALES (aviso de privacidad y términos) ===== */
+.legal { max-width: 68ch; padding: 56px 0 88px; color: var(--carbon); }
+.legal h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 8px; }
+.legal h2 { font-size: 1.25rem; margin: 36px 0 10px; }
+.legal p { margin-bottom: 12px; line-height: 1.65; }
+.legal a { color: var(--cobalto); }
+.legal-fecha { color: var(--carbon-suave); }
+.legal-aviso-demo { background: var(--blanco); border-left: 4px solid var(--cobalto); padding: 16px 20px; margin: 24px 0 8px; }
+.legal-volver { color: inherit; font-weight: 600; }

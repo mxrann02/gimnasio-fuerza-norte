@@ -138,7 +138,7 @@ function mostrarDia(dia) {
         <span class="clase-nombre">${c.nombre}</span><br>
         <span class="clase-coach">${c.coach}, ${c.dura} min</span>
       </span>
-      <span class="intensidad" data-nivel="${c.nivel}" aria-label="Intensidad ${c.nivel} de 3"><i></i><i></i><i></i></span>
+      <span class="intensidad" data-nivel="${c.nivel}" role="img" aria-label="Intensidad ${c.nivel} de 3"><i></i><i></i><i></i></span>
       <span class="clase-estado">${estado}</span>
     `;
     lista.appendChild(li);
